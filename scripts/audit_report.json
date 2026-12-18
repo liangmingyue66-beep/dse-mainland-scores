@@ -1,0 +1,1354 @@
+{
+  "audits": [
+    {
+      "adm_year": "2024/25",
+      "handbook": "2025/26",
+      "universities": 145,
+      "extracted_unis": 145,
+      "rows": 3231,
+      "adm_rows": 844,
+      "dedup_students": 2233,
+      "official_students": 2340,
+      "coverage_pct": 95.4,
+      "y_misaligned": 0,
+      "missed_token_pages": [],
+      "validation_issues": [],
+      "book_typos": [
+        {
+          "hb": "2025/26",
+          "page": 122,
+          "univ": "上海交通大学",
+          "major": "临床医学（英语班）（五年）",
+          "vals": [
+            "1",
+            "5**",
+            "5*",
+            "5**",
+            "4",
+            "4",
+            "5*",
+            "1"
+          ]
+        },
+        {
+          "hb": "2025/26",
+          "page": 142,
+          "univ": "上海中医药大学",
+          "major": "康复物理治疗",
+          "vals": [
+            "1",
+            "5",
+            "2",
+            "3",
+            "3",
+            "5",
+            "4",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "adm_year": "2025/26",
+      "handbook": "2026/27",
+      "universities": 165,
+      "extracted_unis": 165,
+      "rows": 3782,
+      "adm_rows": 820,
+      "dedup_students": 2272,
+      "official_students": 2297,
+      "coverage_pct": 98.9,
+      "y_misaligned": 0,
+      "missed_token_pages": [],
+      "validation_issues": [],
+      "book_typos": []
+    },
+    {
+      "adm_year": "2026/27",
+      "handbook": "2027/28",
+      "universities": 169,
+      "extracted_unis": 169,
+      "rows": 3900,
+      "adm_rows": 1027,
+      "dedup_students": 2956,
+      "official_students": 3096,
+      "coverage_pct": 95.5,
+      "y_misaligned": 0,
+      "missed_token_pages": [],
+      "validation_issues": [],
+      "book_typos": []
+    }
+  ],
+  "merged_stats": {
+    "total": 5325,
+    "n_3yr": 2150,
+    "n_2yr": 1288,
+    "n_1yr": 1887,
+    "n_any_adm": 1762,
+    "n_multi_adm": 648
+  },
+  "spot_checks": [
+    {
+      "univ": "云南师范大学",
+      "dept": "传媒学院",
+      "major": "广播电视编导",
+      "years": {
+        "2026/27": {
+          "admitted": 12,
+          "hi": [
+            "5",
+            "2",
+            "4"
+          ],
+          "hi_sum": 11,
+          "lo": [
+            "2",
+            "2",
+            "1"
+          ],
+          "lo_sum": 5,
+          "min_pref": 5,
+          "shared": false,
+          "sg": "2026/27:P370:T0:C40",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 369,
+          "pdf_pg": 370
+        },
+        "2025/26": {
+          "admitted": 3,
+          "hi": [
+            "4",
+            "2",
+            "3"
+          ],
+          "hi_sum": 9,
+          "lo": [
+            "2",
+            "2",
+            "3"
+          ],
+          "lo_sum": 7,
+          "min_pref": 6,
+          "shared": false,
+          "sg": "2025/26:P362:T0:C40",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 361,
+          "pdf_pg": 362
+        },
+        "2024/25": {
+          "admitted": 4,
+          "hi": [
+            "5",
+            "2",
+            "3"
+          ],
+          "hi_sum": 10,
+          "lo": [
+            "3",
+            "2",
+            "2"
+          ],
+          "lo_sum": 7,
+          "min_pref": 6,
+          "shared": false,
+          "sg": "2024/25:P322:T0:C141",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 321,
+          "pdf_pg": 322
+        }
+      }
+    },
+    {
+      "univ": "复旦大学",
+      "dept": "中山、华山临床医学院",
+      "major": "临床医学（五年）",
+      "years": {
+        "2026/27": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2026/27:P126:T0:C461",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 125,
+          "pdf_pg": 126
+        },
+        "2025/26": {
+          "admitted": 6,
+          "hi": [
+            "5**",
+            "5**",
+            "5*"
+          ],
+          "hi_sum": 20,
+          "lo": [
+            "5*",
+            "5*",
+            "5*"
+          ],
+          "lo_sum": 18,
+          "min_pref": 1,
+          "shared": true,
+          "sg": "2025/26:P126:T0:C437",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 125,
+          "pdf_pg": 126
+        },
+        "2024/25": {
+          "admitted": 11,
+          "hi": [
+            "5**",
+            "5**",
+            "5**"
+          ],
+          "hi_sum": 21,
+          "lo": [
+            "5**",
+            "5",
+            "5*"
+          ],
+          "lo_sum": 18,
+          "min_pref": 1,
+          "shared": true,
+          "sg": "2024/25:P120:T0:C29",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 119,
+          "pdf_pg": 120
+        }
+      }
+    },
+    {
+      "univ": "北京语言大学",
+      "dept": "英语和高级翻译学院",
+      "major": "外国语言文学类（英语和翻译）",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "4",
+            "3",
+            "4"
+          ],
+          "hi_sum": 11,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 3,
+          "shared": false,
+          "sg": "2026/27:P60:T0:C42",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 59,
+          "pdf_pg": 60
+        },
+        "2025/26": {
+          "admitted": 2,
+          "hi": [
+            "4",
+            "3",
+            "3"
+          ],
+          "hi_sum": 10,
+          "lo": [
+            "3",
+            "3",
+            "2"
+          ],
+          "lo_sum": 8,
+          "min_pref": 3,
+          "shared": false,
+          "sg": "2025/26:P60:T0:C43",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 59,
+          "pdf_pg": 60
+        }
+      }
+    },
+    {
+      "univ": "湖南大学",
+      "dept": "工商管理学院",
+      "major": "会计学",
+      "years": {
+        "2025/26": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2025/26:P258:T0:C144",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 257,
+          "pdf_pg": 258
+        },
+        "2024/25": {
+          "admitted": 2,
+          "hi": [
+            "5",
+            "2",
+            "3"
+          ],
+          "hi_sum": 10,
+          "lo": [
+            "3",
+            "3",
+            "4"
+          ],
+          "lo_sum": 10,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2024/25:P228:T0:C200",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 227,
+          "pdf_pg": 228
+        }
+      }
+    },
+    {
+      "univ": "厦门大学",
+      "dept": "信息学院",
+      "major": "计算机科学与技术",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "4",
+            "3",
+            "5"
+          ],
+          "hi_sum": 12,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2026/27:P200:T0:C687",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 199,
+          "pdf_pg": 200
+        }
+      }
+    },
+    {
+      "univ": "浙江传媒学院",
+      "dept": "文史类",
+      "major": "传播学",
+      "years": {
+        "2026/27": {
+          "admitted": 2,
+          "hi": [
+            "4",
+            "4",
+            "4"
+          ],
+          "hi_sum": 12,
+          "lo": [
+            "4",
+            "3",
+            "4"
+          ],
+          "lo_sum": 11,
+          "min_pref": 3,
+          "shared": false,
+          "sg": "2026/27:P182:T0:C29",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 181,
+          "pdf_pg": 182
+        },
+        "2025/26": {
+          "admitted": 4,
+          "hi": [
+            "4",
+            "3",
+            "3"
+          ],
+          "hi_sum": 10,
+          "lo": [
+            "4",
+            "2",
+            "2"
+          ],
+          "lo_sum": 8,
+          "min_pref": 2,
+          "shared": false,
+          "sg": "2025/26:P182:T0:C29",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 181,
+          "pdf_pg": 182
+        },
+        "2024/25": {
+          "admitted": 4,
+          "hi": [
+            "4",
+            "3",
+            "4"
+          ],
+          "hi_sum": 11,
+          "lo": [
+            "4",
+            "2",
+            "2"
+          ],
+          "lo_sum": 8,
+          "min_pref": 2,
+          "shared": false,
+          "sg": "2024/25:P172:T0:C29",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 171,
+          "pdf_pg": 172
+        }
+      }
+    },
+    {
+      "univ": "浙江大学",
+      "dept": "人工智能学院",
+      "major": "智能工程与创意设计",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "5*",
+            "5",
+            "5"
+          ],
+          "hi_sum": 16,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2026/27:P168:T0:C89",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 167,
+          "pdf_pg": 168
+        }
+      }
+    },
+    {
+      "univ": "同济大学",
+      "dept": "数学科学学院",
+      "major": "统计学",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "5",
+            "4",
+            "5*"
+          ],
+          "hi_sum": 15,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2026/27:P130:T0:C552",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 129,
+          "pdf_pg": 130
+        },
+        "2025/26": {
+          "admitted": 1,
+          "hi": [
+            "5",
+            "3",
+            "4"
+          ],
+          "hi_sum": 12,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2025/26:P130:T0:C541",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 129,
+          "pdf_pg": 130
+        }
+      }
+    },
+    {
+      "univ": "华中师范大学",
+      "dept": "教育学院",
+      "major": "教育学类（含学前教育（师范）、融合教育（师范）、教育学）",
+      "years": {
+        "2025/26": {
+          "admitted": 4,
+          "hi": [
+            "5*",
+            "4",
+            "3"
+          ],
+          "hi_sum": 13,
+          "lo": [
+            "4",
+            "2",
+            "2"
+          ],
+          "lo_sum": 8,
+          "min_pref": 5,
+          "shared": false,
+          "sg": "2025/26:P250:T0:C29",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 249,
+          "pdf_pg": 250
+        },
+        "2024/25": {
+          "admitted": 4,
+          "hi": [
+            "4",
+            "3",
+            "5"
+          ],
+          "hi_sum": 12,
+          "lo": [
+            "4",
+            "2",
+            "2"
+          ],
+          "lo_sum": 8,
+          "min_pref": 5,
+          "shared": false,
+          "sg": "2024/25:P220:T0:C42",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 219,
+          "pdf_pg": 220
+        }
+      }
+    },
+    {
+      "univ": "复旦大学",
+      "dept": "中国语言文学系",
+      "major": "中国语言文学类（含汉语言文学、汉语言）",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "5**",
+            "5",
+            "5"
+          ],
+          "hi_sum": 17,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2026/27:P126:T0:C29",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 125,
+          "pdf_pg": 126
+        },
+        "2025/26": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2025/26:P126:T0:C29",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 125,
+          "pdf_pg": 126
+        },
+        "2024/25": {
+          "admitted": 11,
+          "hi": [
+            "5**",
+            "5**",
+            "5**"
+          ],
+          "hi_sum": 21,
+          "lo": [
+            "5**",
+            "5",
+            "5*"
+          ],
+          "lo_sum": 18,
+          "min_pref": 1,
+          "shared": true,
+          "sg": "2024/25:P120:T0:C29",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 119,
+          "pdf_pg": 120
+        }
+      }
+    },
+    {
+      "univ": "北京语言大学",
+      "dept": "语言科学与资源学院",
+      "major": "语言学",
+      "years": {
+        "2025/26": {
+          "admitted": 1,
+          "hi": [
+            "4",
+            "5",
+            "4"
+          ],
+          "hi_sum": 13,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 3,
+          "shared": false,
+          "sg": "2025/26:P60:T0:C219",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 59,
+          "pdf_pg": 60
+        },
+        "2024/25": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2024/25:P60:T0:C427",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 59,
+          "pdf_pg": 60
+        }
+      }
+    },
+    {
+      "univ": "三峡大学",
+      "dept": "体育学院（注2）",
+      "major": "体育教育（设体育教学、运动健康）",
+      "years": {
+        "2025/26": {
+          "admitted": 2,
+          "hi": [
+            "3",
+            "2",
+            "3"
+          ],
+          "hi_sum": 8,
+          "lo": [
+            "2",
+            "2",
+            "3"
+          ],
+          "lo_sum": 7,
+          "min_pref": 6,
+          "shared": false,
+          "sg": "2025/26:P254:T0:C619",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 253,
+          "pdf_pg": 254
+        }
+      }
+    },
+    {
+      "univ": "深圳大学",
+      "dept": "医学部",
+      "major": "药学",
+      "years": {
+        "2026/27": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2026/27:P298:T0:C355",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 297,
+          "pdf_pg": 298
+        },
+        "2025/26": {
+          "admitted": 3,
+          "hi": [
+            "4",
+            "3",
+            "4"
+          ],
+          "hi_sum": 11,
+          "lo": [
+            "3",
+            "3",
+            "4"
+          ],
+          "lo_sum": 10,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2025/26:P292:T0:C332",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 291,
+          "pdf_pg": 292
+        },
+        "2024/25": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2024/25:P262:T0:C325",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 261,
+          "pdf_pg": 262
+        }
+      }
+    },
+    {
+      "univ": "大连理工大学",
+      "dept": "厚德书院",
+      "major": "国际经济与贸易",
+      "years": {
+        "2026/27": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2026/27:P114:T0:C374",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 113,
+          "pdf_pg": 114
+        },
+        "2025/26": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2025/26:P114:T0:C374",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 113,
+          "pdf_pg": 114
+        },
+        "2024/25": {
+          "admitted": 1,
+          "hi": [
+            "5**",
+            "4",
+            "4"
+          ],
+          "hi_sum": 15,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 5,
+          "shared": false,
+          "sg": "2024/25:P110:T0:C74",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 109,
+          "pdf_pg": 110
+        }
+      }
+    },
+    {
+      "univ": "北师香港浸会大学",
+      "dept": "按专业招生",
+      "major": "音乐表演（器乐）",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "3",
+            "2",
+            "3"
+          ],
+          "hi_sum": 8,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2026/27:P330:T0:C206",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 329,
+          "pdf_pg": 330
+        },
+        "2025/26": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2025/26:P324:T0:C29",
+          "note": "首年参与计划，故未有去年收生成绩",
+          "hb": "2026/27",
+          "pg": 323,
+          "pdf_pg": 324
+        }
+      }
+    },
+    {
+      "univ": "中山大学",
+      "dept": "中山医学院",
+      "major": "临床医学（深圳）（五年）",
+      "years": {
+        "2026/27": {
+          "admitted": 10,
+          "hi": [
+            "5**",
+            "4",
+            "5**"
+          ],
+          "hi_sum": 18,
+          "lo": [
+            "4",
+            "3",
+            "5*"
+          ],
+          "lo_sum": 13,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2026/27:P274:T0:C364",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 273,
+          "pdf_pg": 274
+        },
+        "2025/26": {
+          "admitted": 11,
+          "hi": [
+            "5*",
+            "5",
+            "5*"
+          ],
+          "hi_sum": 17,
+          "lo": [
+            "5",
+            "3",
+            "5"
+          ],
+          "lo_sum": 13,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2025/26:P268:T0:C485",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 267,
+          "pdf_pg": 268
+        },
+        "2024/25": {
+          "admitted": 13,
+          "hi": [
+            "5",
+            "4",
+            "4"
+          ],
+          "hi_sum": 13,
+          "lo": [
+            "5",
+            "3",
+            "4"
+          ],
+          "lo_sum": 12,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2024/25:P238:T0:C485",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 237,
+          "pdf_pg": 238
+        }
+      }
+    },
+    {
+      "univ": "北京邮电大学",
+      "dept": "理工类",
+      "major": "人工智能（大类招生）（注1）",
+      "years": {
+        "2026/27": {
+          "admitted": 4,
+          "hi": [
+            "4",
+            "3",
+            "4"
+          ],
+          "hi_sum": 11,
+          "lo": [
+            "3",
+            "4",
+            "3"
+          ],
+          "lo_sum": 10,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2026/27:P62:T0:C73",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 61,
+          "pdf_pg": 62
+        },
+        "2025/26": {
+          "admitted": 5,
+          "hi": [
+            "4",
+            "3",
+            "4"
+          ],
+          "hi_sum": 11,
+          "lo": [
+            "3",
+            "3",
+            "4"
+          ],
+          "lo_sum": 10,
+          "min_pref": 2,
+          "shared": false,
+          "sg": "2025/26:P62:T0:C73",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 61,
+          "pdf_pg": 62
+        },
+        "2024/25": {
+          "admitted": 4,
+          "hi": [
+            "4",
+            "3",
+            "5"
+          ],
+          "hi_sum": 12,
+          "lo": [
+            "3",
+            "3",
+            "4"
+          ],
+          "lo_sum": 10,
+          "min_pref": 2,
+          "shared": false,
+          "sg": "2024/25:P62:T0:C73",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 61,
+          "pdf_pg": 62
+        }
+      }
+    },
+    {
+      "univ": "北京邮电大学",
+      "dept": "理工类",
+      "major": "通信工程（大类招生）（注1）",
+      "years": {
+        "2026/27": {
+          "admitted": 3,
+          "hi": [
+            "4",
+            "3",
+            "5"
+          ],
+          "hi_sum": 12,
+          "lo": [
+            "3",
+            "3",
+            "5"
+          ],
+          "lo_sum": 11,
+          "min_pref": 1,
+          "shared": false,
+          "sg": "2026/27:P62:T0:C29",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 61,
+          "pdf_pg": 62
+        },
+        "2025/26": {
+          "admitted": 1,
+          "hi": [
+            "3",
+            "3",
+            "3"
+          ],
+          "hi_sum": 9,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 2,
+          "shared": false,
+          "sg": "2025/26:P62:T0:C29",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 61,
+          "pdf_pg": 62
+        },
+        "2024/25": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2024/25:P62:T0:C29",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 61,
+          "pdf_pg": 62
+        }
+      }
+    },
+    {
+      "univ": "东北财经大学",
+      "dept": "萨里国际学院",
+      "major": "工商管理（注1）",
+      "years": {
+        "2026/27": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2026/27:P118:T1:C32",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 117,
+          "pdf_pg": 118
+        },
+        "2025/26": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2025/26:P118:T1:C32",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 117,
+          "pdf_pg": 118
+        },
+        "2024/25": {
+          "admitted": 2,
+          "hi": [
+            "3",
+            "3",
+            "4"
+          ],
+          "hi_sum": 10,
+          "lo": [
+            "3",
+            "2",
+            "3"
+          ],
+          "lo_sum": 8,
+          "min_pref": 5,
+          "shared": false,
+          "sg": "2024/25:P114:T1:C32",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 113,
+          "pdf_pg": 114
+        }
+      }
+    },
+    {
+      "univ": "西交利物浦大学",
+      "dept": "文科类",
+      "major": "数字媒体艺术",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "3",
+            "4",
+            "4"
+          ],
+          "hi_sum": 11,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 5,
+          "shared": false,
+          "sg": "2026/27:P162:T0:C556",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 161,
+          "pdf_pg": 162
+        },
+        "2025/26": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2025/26:P162:T0:C54",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 161,
+          "pdf_pg": 162
+        }
+      }
+    },
+    {
+      "univ": "宁波大学",
+      "dept": "人文与传媒学院 （新闻传播学院）",
+      "major": "传播学",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "4",
+            "3",
+            "5"
+          ],
+          "hi_sum": 12,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 6,
+          "shared": false,
+          "sg": "2026/27:P170:T0:C108",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 169,
+          "pdf_pg": 170
+        },
+        "2025/26": {
+          "admitted": 1,
+          "hi": [
+            "4",
+            "2",
+            "3"
+          ],
+          "hi_sum": 9,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 5,
+          "shared": false,
+          "sg": "2025/26:P170:T0:C108",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 169,
+          "pdf_pg": 170
+        },
+        "2024/25": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2024/25:P160:T0:C96",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 159,
+          "pdf_pg": 160
+        }
+      }
+    },
+    {
+      "univ": "汕头大学",
+      "dept": "理工类",
+      "major": "数据科学与大数据技术",
+      "years": {
+        "2026/27": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2026/27:P290:T0:C283",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 289,
+          "pdf_pg": 290
+        },
+        "2025/26": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2025/26:P284:T0:C145",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 283,
+          "pdf_pg": 284
+        },
+        "2024/25": {
+          "admitted": 1,
+          "hi": [
+            "3",
+            "3",
+            "2"
+          ],
+          "hi_sum": 8,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 2,
+          "shared": false,
+          "sg": "2024/25:P254:T0:C130",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 253,
+          "pdf_pg": 254
+        }
+      }
+    },
+    {
+      "univ": "重庆大学",
+      "dept": "新闻学院",
+      "major": "新闻学",
+      "years": {
+        "2026/27": {
+          "admitted": 4,
+          "hi": [
+            "4",
+            "4",
+            "4"
+          ],
+          "hi_sum": 12,
+          "lo": [
+            "3",
+            "3",
+            "4"
+          ],
+          "lo_sum": 10,
+          "min_pref": 3,
+          "shared": false,
+          "sg": "2026/27:P348:T0:C122",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 347,
+          "pdf_pg": 348
+        },
+        "2025/26": {
+          "admitted": 2,
+          "hi": [
+            "4",
+            "3",
+            "4"
+          ],
+          "hi_sum": 11,
+          "lo": [
+            "4",
+            "2",
+            "4"
+          ],
+          "lo_sum": 10,
+          "min_pref": 2,
+          "shared": false,
+          "sg": "2025/26:P340:T0:C133",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 339,
+          "pdf_pg": 340
+        },
+        "2024/25": {
+          "admitted": 2,
+          "hi": [
+            "5*",
+            "3",
+            "3"
+          ],
+          "hi_sum": 12,
+          "lo": [
+            "4",
+            "4",
+            "3"
+          ],
+          "lo_sum": 11,
+          "min_pref": 4,
+          "shared": false,
+          "sg": "2024/25:P302:T0:C133",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 301,
+          "pdf_pg": 302
+        }
+      }
+    },
+    {
+      "univ": "北京语言大学",
+      "dept": "国际政治与传播学院",
+      "major": "国际事务与国际关系",
+      "years": {
+        "2026/27": {
+          "admitted": 1,
+          "hi": [
+            "2",
+            "3",
+            "3"
+          ],
+          "hi_sum": 8,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": 3,
+          "shared": false,
+          "sg": "2026/27:P60:T0:C81",
+          "note": null,
+          "hb": "2027/28",
+          "pg": 59,
+          "pdf_pg": 60
+        },
+        "2025/26": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2025/26:P60:T0:C83",
+          "note": null,
+          "hb": "2026/27",
+          "pg": 59,
+          "pdf_pg": 60
+        },
+        "2024/25": {
+          "admitted": null,
+          "hi": null,
+          "hi_sum": null,
+          "lo": null,
+          "lo_sum": null,
+          "min_pref": null,
+          "shared": false,
+          "sg": "2024/25:P60:T0:C274",
+          "note": null,
+          "hb": "2025/26",
+          "pg": 59,
+          "pdf_pg": 60
+        }
+      }
+    }
+  ]
+}
