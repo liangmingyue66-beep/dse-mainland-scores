@@ -9,6 +9,7 @@ import {
   ChevronRight,
   ArrowUpDown,
   Sparkles,
+  Star,
 } from 'lucide-react';
 import { AdmissionYear, DseDataset, Program, University } from './types';
 import {
@@ -26,6 +27,19 @@ import { ProgramPage } from './components/ProgramPage';
 
 type ScoreFilterMode = 'all' | 'ge' | 'near2';
 type SortKey = 'score_desc' | 'score_asc' | 'admitted_desc' | 'univ_no';
+
+const FAVORITES_STORAGE_KEY = 'dse_favorite_universities_v1';
+
+function loadFavorites(): string[] {
+  try {
+    const raw = window.localStorage.getItem(FAVORITES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
 
 type RouteState =
   | { level: 'home' }
@@ -73,6 +87,36 @@ export default function App() {
   const [onlyWithAdmissions, setOnlyWithAdmissions] = useState(true);
   const [onlyActive2027, setOnlyActive2027] = useState(true);
   const [sortBy, setSortBy] = useState<SortKey>('score_desc');
+
+  // Favorite universities (persisted in browser localStorage)
+  const [favoriteNames, setFavoriteNames] = useState<string[]>(() => loadFavorites());
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
+
+  const favoriteSet = useMemo(() => new Set(favoriteNames), [favoriteNames]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favoriteNames));
+    } catch {
+      // ignore storage errors in private mode
+    }
+  }, [favoriteNames]);
+
+  const toggleFavorite = (uniName: string) => {
+    setFavoriteNames((prev) =>
+      prev.includes(uniName) ? prev.filter((n) => n !== uniName) : [...prev, uniName]
+    );
+  };
+
+  const openFavoritesView = () => {
+    const next = route.level === 'home' ? !onlyFavorites : true;
+    setOnlyFavorites(next);
+    if (route.level !== 'home') {
+      window.history.pushState({ level: 'home' }, '', '#/');
+      setRoute({ level: 'home' });
+      window.scrollTo(0, 0);
+    }
+  };
 
   // Sync browser back / forward (including mobile swipe-back)
   useEffect(() => {
@@ -187,6 +231,7 @@ export default function App() {
     setArtsFilter('all');
     setOnlyWithAdmissions(true);
     setOnlyActive2027(true);
+    setOnlyFavorites(false);
   };
 
   const hasActiveProgramFilter = Boolean(
@@ -263,8 +308,47 @@ export default function App() {
   }, [filteredPrograms]);
 
   // Primary View: Group & Display by University!
+  // When "我的收藏" mode is active, display ALL favorited universities directly (even if other filters were set earlier)
   const groupedUniversities = useMemo(() => {
     if (!data) return [];
+
+    if (onlyFavorites) {
+      const list = data.universities
+        .map((uni, uid) => ({ uni, uid }))
+        .filter(({ uni }) => favoriteSet.has(uni.name_sc))
+        .map(({ uni, uid }) => {
+          const uniProgs = data.programs.filter((p) => p.u === uid && p.active_2027);
+          let minMatchedScore: number | null = null;
+          let maxMatchedScore: number | null = null;
+          const sampleMajors: string[] = [];
+          for (const p of uniProgs) {
+            const disp = resolveDisplayRecord(p, selectedYear);
+            const effLo = effectiveLowSum(disp.rec);
+            if (effLo !== null) {
+              minMatchedScore = minMatchedScore === null ? effLo : Math.min(minMatchedScore, effLo);
+              maxMatchedScore = maxMatchedScore === null ? effLo : Math.max(maxMatchedScore, effLo);
+            }
+            if (sampleMajors.length < 4 && !sampleMajors.includes(p.major)) {
+              sampleMajors.push(p.major);
+            }
+          }
+          return {
+            uni,
+            matchedCount: uniProgs.length,
+            minMatchedScore,
+            maxMatchedScore,
+            sampleMajors,
+          };
+        });
+
+      list.sort((a, b) => {
+        if (sortBy === 'score_desc') return (b.minMatchedScore ?? -1) - (a.minMatchedScore ?? -1);
+        if (sortBy === 'score_asc') return (a.minMatchedScore ?? 999) - (b.minMatchedScore ?? 999);
+        return a.uni.no - b.uni.no;
+      });
+      return list;
+    }
+
     const map = new Map<
       number,
       {
@@ -325,7 +409,7 @@ export default function App() {
       return a.uni.no - b.uni.no;
     });
     return list;
-  }, [data, filteredPrograms, sortBy, selectedYear]);
+  }, [data, filteredPrograms, sortBy, selectedYear, onlyFavorites, favoriteSet]);
 
   // Resolve current Level 2 / Level 3 entities
   const currentUni = useMemo(() => {
@@ -392,9 +476,39 @@ export default function App() {
               整合香港教育局近 3 年官方《指南》（2026/27 – 2024/25 录取成绩），覆盖全部 {data.universities.length} 所参与高校
             </p>
           </button>
-          <div className="flex items-center gap-2 text-xs text-slate-200 bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
-            <ShieldCheck className="w-4 h-4 text-teal-300 shrink-0" />
-            <span>479 页矢量表框核验 · 0 错行 · 0 漏数</span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={openFavoritesView}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                onlyFavorites && route.level === 'home'
+                  ? 'bg-amber-400 text-[#14213D] border-amber-300'
+                  : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+              }`}
+            >
+              <Star
+                className={`w-3.5 h-3.5 ${
+                  onlyFavorites && route.level === 'home'
+                    ? 'fill-[#14213D] text-[#14213D]'
+                    : favoriteNames.length > 0
+                    ? 'fill-amber-300 text-amber-300'
+                    : 'text-slate-300'
+                }`}
+              />
+              <span>我的收藏</span>
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10.5px] tabular-nums ${
+                  onlyFavorites && route.level === 'home'
+                    ? 'bg-[#14213D]/15 text-[#14213D]'
+                    : 'bg-white/15 text-amber-200'
+                }`}
+              >
+                {favoriteNames.length}
+              </span>
+            </button>
+            <div className="hidden md:flex items-center gap-2 text-xs text-slate-200 bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
+              <ShieldCheck className="w-4 h-4 text-teal-300 shrink-0" />
+              <span>479 页矢量表框核验 · 0 错行 · 0 漏数</span>
+            </div>
           </div>
         </div>
       </header>
@@ -416,6 +530,8 @@ export default function App() {
             allUniPrograms={currentUniAllPrograms}
             selectedYear={selectedYear}
             userTotal={userTotal}
+            isFavorite={favoriteSet.has(currentUni.name_sc)}
+            onToggleFavorite={toggleFavorite}
             onBack={navigateBackToHome}
             onSelectProgram={(p) => navigateToProgram(currentUni.no, p.id)}
           />
@@ -686,12 +802,31 @@ export default function App() {
 
             {/* Results Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-              <div className="text-xs sm:text-sm text-gray-600 tabular-nums">
-                共筛选出 <span className="font-bold text-[#14213D]">{groupedUniversities.length}</span> 所高校、
-                <span className="font-bold text-[#0F766E]">{filteredPrograms.length}</span> 个符合条件的专业
-                <span className="hidden sm:inline text-xs text-gray-400 ml-2">
-                  （点击任意院校进入该校专业列表）
-                </span>
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-600 tabular-nums">
+                {onlyFavorites ? (
+                  <>
+                    <span className="inline-flex items-center gap-1 font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-lg">
+                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                      我的收藏院校（{groupedUniversities.length} 所）
+                    </span>
+                    <button
+                      onClick={() => setOnlyFavorites(false)}
+                      className="text-xs text-[#0F766E] hover:underline font-medium"
+                    >
+                      返回全部筛选结果
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      共筛选出 <span className="font-bold text-[#14213D]">{groupedUniversities.length}</span> 所高校、
+                      <span className="font-bold text-[#0F766E]">{filteredPrograms.length}</span> 个符合条件的专业
+                    </span>
+                    <span className="hidden sm:inline text-xs text-gray-400">
+                      （点击任意院校进入该校专业列表）
+                    </span>
+                  </>
+                )}
               </div>
 
               <div className="inline-flex items-center gap-1.5 bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-xs">
@@ -711,23 +846,42 @@ export default function App() {
             {/* University-First Card Grid (Clean: NO school-wide elective warning box on Home) */}
             {groupedUniversities.length === 0 ? (
               <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center space-y-2">
-                <AlertCircle className="w-8 h-8 text-gray-300 mx-auto" />
-                <p className="text-sm font-semibold text-gray-700">当前筛选条件下没有匹配的院校</p>
-                <p className="text-xs text-gray-400">
-                  可以尝试放宽院校层次、取消勾选「仅看近 3 年有录取记录」，或切换分数筛选模式。
-                </p>
-                <button
-                  onClick={resetAll}
-                  className="mt-2 px-4 py-1.5 rounded-lg bg-[#14213D] text-white text-xs font-medium hover:bg-[#1E325C]"
-                >
-                  重置筛选条件
-                </button>
+                {onlyFavorites ? (
+                  <>
+                    <Star className="w-8 h-8 text-amber-300 mx-auto" />
+                    <p className="text-sm font-semibold text-gray-700">还没有收藏任何院校</p>
+                    <p className="text-xs text-gray-400">
+                      点击任意院校卡片右上角或院校详情页的「☆ 收藏」，即可将心仪高校加入收藏夹（自动保存在本机浏览器）。
+                    </p>
+                    <button
+                      onClick={() => setOnlyFavorites(false)}
+                      className="mt-2 px-4 py-1.5 rounded-lg bg-[#14213D] text-white text-xs font-medium hover:bg-[#1E325C]"
+                    >
+                      浏览全部院校
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <AlertCircle className="w-8 h-8 text-gray-300 mx-auto" />
+                    <p className="text-sm font-semibold text-gray-700">当前筛选条件下没有匹配的院校</p>
+                    <p className="text-xs text-gray-400">
+                      可以尝试放宽院校层次、取消勾选「仅看近 3 年有录取记录」，或切换分数筛选模式。
+                    </p>
+                    <button
+                      onClick={resetAll}
+                      className="mt-2 px-4 py-1.5 rounded-lg bg-[#14213D] text-white text-xs font-medium hover:bg-[#1E325C]"
+                    >
+                      重置筛选条件
+                    </button>
+                  </>
+                )}
               </div>
             ) : (
               <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {groupedUniversities.map(
                   ({ uni, matchedCount, minMatchedScore, sampleMajors }) => {
                     const primaryTier = getPrimaryTier(uni.tiers);
+                    const isFav = favoriteSet.has(uni.name_sc);
                     const diffMin =
                       userTotal !== null && minMatchedScore !== null
                         ? userTotal - minMatchedScore
@@ -737,7 +891,11 @@ export default function App() {
                       <div
                         key={uni.no}
                         onClick={() => navigateToUniversity(uni.no)}
-                        className="bg-white rounded-2xl border border-gray-200/90 hover:border-[#0F766E]/60 hover:shadow-sm p-4 cursor-pointer transition-all flex flex-col justify-between group"
+                        className={`bg-white rounded-2xl border hover:shadow-sm p-4 cursor-pointer transition-all flex flex-col justify-between group ${
+                          isFav
+                            ? 'border-amber-300/90 hover:border-amber-400'
+                            : 'border-gray-200/90 hover:border-[#0F766E]/60'
+                        }`}
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
@@ -753,9 +911,26 @@ export default function App() {
                                 )}
                               </div>
                             </div>
-                            <span className="px-2 py-0.5 rounded-lg bg-teal-50 text-[#0F766E] text-xs font-semibold tabular-nums shrink-0">
-                              {matchedCount} 个专业
-                            </span>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <span className="px-2 py-0.5 rounded-lg bg-teal-50 text-[#0F766E] text-xs font-semibold tabular-nums">
+                                {matchedCount} 个专业
+                              </span>
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleFavorite(uni.name_sc);
+                                }}
+                                title={isFav ? '取消收藏' : '收藏该院校'}
+                                aria-label={isFav ? `取消收藏 ${uni.name_sc}` : `收藏 ${uni.name_sc}`}
+                                className={`p-1.5 rounded-lg border transition-colors ${
+                                  isFav
+                                    ? 'bg-amber-50 border-amber-300 text-amber-500 hover:bg-amber-100'
+                                    : 'bg-white border-gray-200 text-gray-400 hover:text-amber-500 hover:border-amber-200'
+                                }`}
+                              >
+                                <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-amber-400' : ''}`} />
+                              </button>
+                            </div>
                           </div>
 
                           <div className="mt-2.5 flex items-center gap-1.5">
